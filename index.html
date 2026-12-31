@@ -1,392 +1,193 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy New Year 2027 from Nebras</title>
-<meta name="claude:search" content="An interactive New Year 2027 e-card with a data science theme. You type your first name and pick one or more wishes such as career, learning, health, travel or family (picking all five gets a playful message); a notebook on a laptop runs its cells, learns from 2026 and plots a personal 2027 forecast with a percentage, then a greeting card with your name and the sender&#39;s signature slides up while a music-box tune plays. A launch button turns the scene to a teal night with fireworks spelling 2027 over a city skyline.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<title>Nebras Jafail | Mathematician & Data Scientist</title>
+<meta name="description" content="Portfolio of Nebras Jafail: CERN Summer Student, Mastercard Challenge finalist, building AI that helps people. Next step: data science in banking.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Hanken+Grotesk:wght@400;600&family=Noto+Naskh+Arabic:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#0f3d4a;--teal:#1f8a8a;--gold:#e0a93b;--ice:#eaf3fb}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 90% at 50% 20%,#f7fbff,#dcebf7 60%,#cfe2f1);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow:hidden;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:4px solid var(--teal);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--bg:#1B0A10;--panel:#2A1019;--ink:#F4EBDD;--muted:#C9B5AC;--gold:#D4AF5F;--line:#5A2A38;--btn:#D4AF5F;--onbtn:#1B0A10;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif}
+:root[data-theme=light]{--bg:#F7F0E6;--panel:#EFE4D6;--ink:#2B0F18;--muted:#6B4A52;--gold:#8A6420;--line:#D5C0B0;--btn:#5C1A2B;--onbtn:#F7F0E6}
+:root[dir=rtl]{--serif:'Noto Naskh Arabic',serif;--sans:'IBM Plex Sans Arabic',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.06rem/1.7 var(--sans);transition:background .3s,color .3s}
+a{color:var(--gold)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.w{max-width:960px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+h2{font-size:clamp(1.9rem,4.5vw,2.6rem);margin-bottom:1.2rem}p{margin:0 0 1rem;max-width:66ch}
+section{padding:76px 0 0}
+header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;flex-wrap:wrap}
+.brand{font:600 1.3rem var(--serif);color:var(--ink);text-decoration:none}
+nav a{color:var(--muted);text-decoration:none;padding:8px 9px;font-size:.93rem}nav a:hover{color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.sm{background:none;border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:6px 12px;margin-inline-start:6px;min-height:38px}.sm:hover{border-color:var(--gold)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);--mx:72%;--my:38%}
+.spots,.glow{position:absolute;inset:0;pointer-events:none}
+.spots{background:radial-gradient(circle at 25% 30%,var(--gold) 0 7px,transparent 8px) 0 0/97px 83px,radial-gradient(circle at 70% 65%,var(--gold) 0 4px,transparent 5px) 0 0/61px 71px,radial-gradient(circle at 40% 80%,var(--gold) 0 9px,transparent 10px) 0 0/131px 117px;-webkit-mask-image:radial-gradient(circle 240px at var(--mx) var(--my),#000,transparent);mask-image:radial-gradient(circle 240px at var(--mx) var(--my),#000,transparent)}
+.glow{background:radial-gradient(circle 300px at var(--mx) var(--my),color-mix(in srgb,var(--gold) 22%,transparent),transparent)}
+.hero .w{position:relative;padding-top:clamp(64px,13vw,130px);padding-bottom:clamp(60px,11vw,110px);display:flex;gap:36px;align-items:center;flex-wrap:wrap}
+.ht{flex:1 1 380px}h1{font-size:clamp(3rem,9vw,5.6rem);letter-spacing:-.01em}
+.mean{font:500 1.35rem var(--serif);color:var(--gold);margin:.5rem 0 1rem}
+.btn{display:inline-block;background:var(--btn);color:var(--onbtn);font-weight:600;text-decoration:none;padding:13px 24px;border-radius:4px;margin:.4rem .4rem 0 0;border:0}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--gold)}
+.ph{width:200px;height:250px;border:1px solid var(--gold);padding:8px;background:var(--panel)}.ph img{width:100%;height:100%;object-fit:cover}
+.recog{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border-bottom:1px solid var(--line)}
+.recog li{padding:20px 18px;border-inline-end:1px solid var(--line);font-size:.97rem;color:var(--muted)}.recog b{display:block;color:var(--ink);font:600 1.15rem var(--serif)}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--line)}
+.tl li{padding:0 0 22px 22px;position:relative}[dir=rtl] .tl li{padding:0 22px 22px 0}
+.tl li::before{content:"";position:absolute;inset-inline-start:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.tl time{color:var(--gold);font-weight:600;font-size:.92rem;display:block}.tl h3{font-size:1.25rem}.tl p{margin:.2rem 0 0;color:var(--muted)}
+.proj{display:grid;gap:0;border-top:1px solid var(--line)}
+.proj article{padding:24px 6px;border-bottom:1px solid var(--line)}.proj article:hover{background:var(--panel)}
+.proj h3{font-size:1.45rem}.proj p{color:var(--muted);margin:.4rem 0}.tag{font-size:.85rem;color:var(--gold)}.proj h3 a.pt{color:var(--ink);text-decoration:none}.proj h3 a.pt:hover{color:var(--gold)}.proj h3 small{font-family:var(--sans);font-weight:400}.links{margin:.6rem 0 0}.links a{display:inline-block;margin-inline-end:18px;font-size:.92rem;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);padding:4px 0}.links a:hover{border-color:var(--gold)}
+blockquote{margin:0 0 26px;padding-inline-start:20px;border-inline-start:3px solid var(--gold);font:500 1.5rem/1.35 var(--serif)}
+blockquote cite{display:block;font:400 .95rem var(--sans);color:var(--muted);margin-top:.5rem}
+.chat{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:18px}
+#log{max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.m{padding:10px 14px;border-radius:6px;max-width:88%}.m.b{background:var(--bg);border:1px solid var(--line)}.m.u{background:var(--btn);color:var(--onbtn);align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:.92rem}.chips button:hover{border-color:var(--gold)}
+.chat form{display:flex;gap:8px}.chat input{flex:1;min-width:0;padding:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;font:inherit}
+.roles{list-style:none;margin:0 0 1.4rem;padding:0;display:flex;flex-wrap:wrap;row-gap:6px}.roles li{font:600 clamp(1.5rem,4.5vw,2.6rem)/1.2 var(--serif);padding:0 22px;border-inline-start:1px solid var(--gold)}.roles li:first-child{padding-inline-start:0;border:0}
+.aq{display:block;direction:rtl;text-align:left}[dir=rtl] .aq{text-align:right}
+.spotbtn{display:inline-flex;align-items:center;gap:12px;background:none;border:1px solid var(--gold);color:var(--ink);border-radius:999px;padding:8px 20px 8px 10px}.spotbtn:hover{background:var(--panel)}.spotbtn i{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 30% 35%,var(--gold) 0 3px,transparent 4px),radial-gradient(circle at 68% 62%,var(--gold) 0 4px,transparent 5px),radial-gradient(circle at 40% 78%,var(--gold) 0 2px,transparent 3px)}
+dialog{border:1px solid var(--gold);background:var(--bg);color:var(--ink);padding:0;width:min(640px,92vw);max-height:90vh;border-radius:6px}dialog::backdrop{background:rgba(10,3,6,.78)}.din{position:relative;padding:34px;overflow:hidden}.din::before{content:"";position:absolute;inset:0;opacity:.17;background:radial-gradient(circle at 25% 30%,var(--gold) 0 7px,transparent 8px) 0 0/97px 83px,radial-gradient(circle at 70% 65%,var(--gold) 0 4px,transparent 5px) 0 0/61px 71px,radial-gradient(circle at 40% 80%,var(--gold) 0 9px,transparent 10px) 0 0/131px 117px}.din>*{position:relative}
+.hr{display:flex;align-items:center;flex-wrap:wrap;gap:2px}.hl{display:inline-flex;gap:8px;margin-inline-end:8px}.hl .orb{width:38px;height:38px}.hl .orb svg{width:18px;height:18px}.hl .orb span{display:none}.hl .orb:hover,.hl .orb:focus-visible{transform:translateY(-2px)}
+.note{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+.orbs{display:flex;flex-wrap:wrap;gap:24px;padding-bottom:34px}.orb{position:relative;width:68px;height:68px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);text-decoration:none;transition:transform .3s,background .3s,color .3s,box-shadow .3s}.orb:hover,.orb:focus-visible{background:var(--gold);color:var(--bg);transform:translateY(-6px);box-shadow:0 10px 28px color-mix(in srgb,var(--gold) 45%,transparent)}.orb span{position:absolute;top:calc(100% + 10px);font-size:.85rem;color:var(--muted);white-space:nowrap}
+footer{margin-top:80px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.93rem}
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img,canvas,svg{max-width:100%}
+@supports not (background:color-mix(in srgb,red,blue)){header{background:var(--bg)}}
+@media(max-width:700px){header .w{padding-top:6px;padding-bottom:6px}nav{order:3;width:100%;overflow-x:auto;white-space:nowrap}section{padding-top:56px}.hero .w{gap:24px}.ph{width:150px;height:190px}.recog li{border-inline-end:0;border-bottom:1px solid var(--line)}.m{max-width:96%}.chat{padding:12px}.roles li{padding:0 14px}}
+@media(max-width:380px){.sm{padding:6px 9px}h1{font-size:2.7rem}.orbs{gap:16px}.din{padding:22px}}
+@media(min-width:1500px){html{font-size:112.5%}.w{max-width:1080px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<header><div class="w"><a class="brand" href="#top">Nebras Jafail</a>
+<nav aria-label="Main"><a href="#about" data-ar="عني">About</a><a href="#journey" data-ar="رحلتي">Journey</a><a href="#work" data-ar="أعمالي">Work</a><a href="#news" data-ar="في الإعلام">News</a><a href="#voices" data-ar="شهادات">Voices</a><a href="#ask" data-ar="اسأل">Ask</a></nav>
+<div class="hr"><span class="hl" id="hl"></span><button class="sm" id="langBtn" type="button">عربي</button><button class="sm" id="themeBtn" type="button" aria-pressed="true">Dark</button></div></div></header>
 
-<style>
-#card{position:relative;width:min(100vw,80vh);width:min(100vw,80dvh);aspect-ratio:4/5;container-type:inline-size}
-#card>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#top{position:absolute;inset-inline:0;top:3.2%;margin:0;text-align:center;font-size:7.6cqw;line-height:1.1;font-weight:800;letter-spacing:-.02em}
-#top span{color:var(--teal)}
-#screen{position:absolute;left:15.8%;width:68.4%;top:16.4%;height:37.6%;display:flex;flex-direction:column;background:#fff;font:max(2.5cqw,9px)/1.5 'JetBrains Mono',monospace;color:#22313a}
-#cells{flex:1;overflow:hidden;padding:1.6cqw 2.4cqw}
-.bar{flex:none;display:flex;align-items:center;gap:1cqw;padding:1.2cqw 2.4cqw;background:#f1f5f9;border-bottom:1px solid #e2e8f0;font-family:'Plus Jakarta Sans';font-weight:700;font-size:max(2.4cqw,9px);color:#475569}
-.bar i{width:1.6cqw;height:1.6cqw;border-radius:50%;background:#cbd5e1}
-.bar i:nth-child(1){background:#f87171}.bar i:nth-child(2){background:#fbbf24}.bar i:nth-child(3){background:#34d399}
-.bar b{margin-left:auto;font-weight:600;color:var(--teal)}
-.cell{display:grid;grid-template-columns:auto 1fr;gap:1.2cqw;margin-bottom:1.2cqw}
-.cell .p{color:#94a3b8}
-.cm{grid-column:1/-1;color:#1f8a8a;font-family:'Plus Jakarta Sans';font-weight:700;margin-bottom:-.6cqw}
-.cell .src{color:#0f3d4a}
-.kw{color:#7c3aed}.str{color:#0e7490}.num{color:#c2410c}
-.outp{grid-column:2;color:#475569}
-.ok{color:#059669;font-weight:600}
-.pbar{height:1.2cqw;background:#e2e8f0;border-radius:9px;overflow:hidden;margin-top:.6cqw}
-.pbar div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold))}
-.chart{grid-column:1/-1;width:100%;height:17cqw;display:block}
-#screen .wait b{color:var(--ink);font-size:max(3.4cqw,12px)}
-#screen .wait{line-height:1.7;color:#5b7a87;text-align:center;margin-top:4cqw;font-family:'Plus Jakarta Sans';font-weight:600;font-size:max(3cqw,11px)}
-#form{position:absolute;left:6%;width:88%;top:61.5%;display:grid;gap:2.2cqw;text-align:center}
-#form p{margin:0;font-weight:700;font-size:max(3.8cqw,14px)}
-#form .pick{font-size:max(3cqw,12px);color:#5b7a87;font-weight:600;margin:-.6cqw 0 -1cqw}
-#form.err .pick{color:#c2410c}
-#nm{width:100%;font:600 16px 'Plus Jakarta Sans',sans-serif;font-size:max(4.2cqw,16px);padding:2.4cqw 3.4cqw;border-radius:99px;border:2px solid #b9d3e3;background:#fff;color:var(--ink);text-align:center;min-height:48px}
-#nm:focus{outline:none;border-color:var(--teal)}
-#nm.need{border-color:#e0a93b;box-shadow:0 0 0 1cqw rgba(224,169,59,.25)}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2cqw}
-.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:inline-block;padding:1cqw 2.3cqw;border-radius:99px;background:#fff;border:2px solid #cfe2f1;font-weight:700;font-size:max(3cqw,12px);cursor:pointer;min-height:40px;line-height:2.1}
-.chips input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
-.chips input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
-#go{background:var(--ink);color:#fff;border-radius:99px;padding:2.4cqw 4cqw;font-weight:800;font-size:max(4cqw,15px);min-height:48px;transition:background .3s,opacity .3s}
-#go.off{background:#9fb4c0;opacity:.9}
-#form.err .chips{animation:shake .4s}
-@keyframes shake{25%{transform:translateX(-2cqw)}75%{transform:translateX(2cqw)}}
-#ghost{position:absolute;left:50%;top:75.5%;width:19cqw;height:23cqw;transform:translate(-50%,-50%);opacity:0;pointer-events:none;display:none;z-index:1}
-#ghost svg{width:100%;height:100%;display:block}
-.ready:not(.near) #ghost{display:block;animation:demo 2.6s ease-in-out infinite}
-@keyframes demo{0%,12%{transform:translate(-50%,-50%);opacity:0}25%{opacity:.45}70%{transform:translate(-50%,calc(-50% - 50cqw));opacity:.45}85%,100%{transform:translate(-50%,calc(-50% - 50cqw));opacity:0}}
-#arrow{display:none}
-.ready:not(.near) #arrow{display:inline}
-#arrow path{stroke-dasharray:14 14;animation:march 1s linear infinite}
-@keyframes march{to{stroke-dashoffset:-28}}
-.ready #form,.run #form,.done #form{display:none}
-#dz{opacity:0;transition:opacity .2s;pointer-events:none}
-.near #dz{opacity:1}
-#file{position:absolute;width:19cqw;height:23cqw;transform:translate(-50%,-50%);touch-action:none;cursor:grab;z-index:2;display:none}
-.ready #file{display:block}
-#file svg{width:100%;height:100%;display:block;overflow:visible}
-.ready:not(.near) #file{animation:bob 1.8s ease-in-out infinite}
-@keyframes bob{50%{transform:translate(-50%,-58%)}}
-#drop{position:absolute;inset-inline:0;top:88%;text-align:center;font-size:max(4cqw,14px);font-weight:800;display:none}
-#drop small{display:block;font-size:max(3cqw,12px);font-weight:600;color:#5b7a87}
-.ready #drop{display:block}
-</style>
+<div class="hero" id="top"><div class="spots"></div><div class="glow"></div><div class="w">
+<div class="ht"><h1>Nebras Jafail</h1>
+<p class="mean" data-ar="نبراس: شعلة مضيئة ونور يهدي الطريق">Nebras (نبراس): a shining flame, a guiding light.</p>
+<p data-ar="رياضيّة تتحول إلى عالمة بيانات. أبني ذكاءً اصطناعياً يخدم الناس، وخطوتي القادمة علم البيانات في القطاع المصرفي.">A mathematician turning into a data scientist. I build AI that helps people, and my next step is data science in banking.</p>
+<a class="btn" href="#ask" data-ar="اسأل نسختي الذكية">Ask my AI twin</a></div>
+<div class="ph"><img src="images/profile.jpg" alt="Nebras Jafail" onerror="this.parentNode.remove()"></div></div></div>
 
-<main id="card" class="idle rest">
-<svg viewBox="0 0 1080 1350" aria-hidden="true">
-  <defs>
-    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a56"/><stop offset="1" stop-color="#1e2a33"/></linearGradient>
-    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7e0e8"/><stop offset="1" stop-color="#a9b7c3"/></linearGradient>
-  </defs>
-  <g opacity=".5"><circle cx="90" cy="250" r="8" fill="#1f8a8a"/><circle cx="1000" cy="300" r="6" fill="#e0a93b"/><circle cx="70" cy="820" r="7" fill="#e0a93b"/><circle cx="1010" cy="900" r="9" fill="#1f8a8a"/><circle cx="120" cy="1200" r="6" fill="#1f8a8a"/><circle cx="960" cy="1240" r="8" fill="#e0a93b"/></g>
-  <rect x="140" y="190" width="800" height="560" rx="34" fill="url(#lid)"/>
-  <rect x="170" y="220" width="740" height="510" rx="8" fill="#fff"/>
-  <circle cx="540" cy="205" r="5" fill="#5b6b78"/>
-  <path d="M80 760H1000L960 812H120Z" fill="url(#base)"/>
-  <rect x="80" y="750" width="920" height="18" rx="9" fill="#e6edf3"/>
-  <rect x="470" y="752" width="140" height="10" rx="5" fill="#b9c6d1"/>
-  <g id="arrow" fill="none" stroke="#1f8a8a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M540 880V748"/><path d="M500 790L540 744L580 790" style="stroke-dasharray:none;animation:none"/></g>
-  <g id="dz"><rect x="180" y="230" width="720" height="490" rx="10" fill="rgba(31,138,138,.08)" stroke="#1f8a8a" stroke-width="5" stroke-dasharray="16 12"/><text x="540" y="490" text-anchor="middle" font-size="40" font-weight="800" fill="#1f8a8a" font-family="Plus Jakarta Sans">Drop your file here</text></g>
-</svg>
-<h1 id="top">2026 <span>→</span> 2027</h1>
-<div id="screen" aria-live="polite">
-  <div class="bar"><i></i><i></i><i></i>&nbsp;new_year_2027.ipynb<b id="kern">○ idle</b></div>
-  <div id="cells"><div class="wait"><b>Hi! 👋 Let's forecast your 2027</b><br>1. Type your name<br>2. Pick your wishes (one or more)<br>3. Drag your file into the laptop</div></div>
-</div>
-<form id="form" autocomplete="off">
-  <input id="nm" maxlength="18" placeholder="1 · Type your first name" aria-label="Your first name">
-  <p class="pick">2 · Pick your wishes, <b>more than one is OK!</b></p>
-  <div class="chips" role="group" aria-label="Your focus for 2027, pick one or more">
-    <label><input type="checkbox" name="f" id="f-career" value="career"><span>Career</span></label>
-    <label><input type="checkbox" name="f" id="f-learning" value="learning"><span>Learning</span></label>
-    <label><input type="checkbox" name="f" id="f-health" value="health"><span>Health</span></label>
-    <label><input type="checkbox" name="f" id="f-travel" value="travel"><span>Travel</span></label>
-    <label><input type="checkbox" name="f" id="f-family" value="family"><span>Family</span></label>
-  </div>
-  <button id="go" class="off" type="submit">3 · Type your name first</button>
-</form>
-<button id="file" type="button" aria-label="Load your file into the laptop">
-  <svg viewBox="0 0 190 230"><path d="M20 14a14 14 0 0 1 14-14h92l44 44v172a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14Z" fill="#fff" stroke="#0f3d4a" stroke-width="6"/><path d="M126 0v30a14 14 0 0 0 14 14h30" fill="#eaf3fb" stroke="#0f3d4a" stroke-width="6" stroke-linejoin="round"/><g fill="#cfe2f1"><rect x="44" y="62" width="60" height="9" rx="4"/><rect x="44" y="82" width="90" height="9" rx="4"/><rect x="44" y="102" width="74" height="9" rx="4"/></g><rect x="0" y="130" width="190" height="52" rx="12" fill="#1f8a8a"/><text id="fname" x="95" y="165" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="JetBrains Mono">you_2026.csv</text><rect x="44" y="200" width="24" height="8" rx="4" fill="#e0a93b"/></svg>
-</button>
-<div id="ghost" aria-hidden="true"><svg viewBox="0 0 190 230"><path d="M20 14a14 14 0 0 1 14-14h92l44 44v172a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14Z" fill="#fff" stroke="#0f3d4a" stroke-width="6"/><path d="M126 0v30a14 14 0 0 0 14 14h30" fill="#eaf3fb" stroke="#0f3d4a" stroke-width="6" stroke-linejoin="round"/><g fill="#cfe2f1"><rect x="44" y="62" width="60" height="9" rx="4"/><rect x="44" y="82" width="90" height="9" rx="4"/><rect x="44" y="102" width="74" height="9" rx="4"/></g><rect x="0" y="130" width="190" height="52" rx="12" fill="#1f8a8a"/><text  x="95" y="165" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="JetBrains Mono">you_2026.csv</text><rect x="44" y="200" width="24" height="8" rx="4" fill="#e0a93b"/></svg></div>
-<div id="drop">Now drag your file into the laptop 💻<small>or just tap it</small></div>
+<ul class="recog">
+<li><b>CERN, LHCb</b><span data-ar="برنامج الطلبة الصيفي 2025، من أفضل طالبتين على مستوى البحرين">Summer Student 2025, top 2 selected nationwide</span></li>
+<li><b>1 of 36</b><span data-ar="من أكثر من 300 طالب في هاكاثون الحوسبة الكمية في CERN">worldwide, from 300+ in the CERN Quantum Computing Hackathon</span></li>
+<li><b>Mastercard</b><span data-ar="نهائيات تحدي الشمول المالي، وبعدها منحة تدريب لمدة سنة">Financial Inclusion Challenge finalist, one-year Academy scholarship</span></li>
+<li><b data-ar="أكثر من 3 من 4">Above 3.0 / 4.0</b><span data-ar="بكالوريوس رياضيات، تخصص فرعي علوم حاسوب، جامعة البحرين">B.Sc. Mathematics, minor Computer Science, University of Bahrain</span></li></ul>
 
-<style>
-#gift{position:absolute;left:7%;width:86%;top:58.5%;z-index:3;background:#fff;border-radius:4.5cqw;padding:3.4cqw 4.5cqw 3.4cqw;box-shadow:0 2.5cqw 7cqw rgba(15,61,74,.18);border-top:1.6cqw solid var(--teal);transform:translateY(8cqw);opacity:0;pointer-events:none;transition:transform .7s cubic-bezier(.2,1.2,.4,1),opacity .4s}
-.done #gift{transform:none;opacity:1;pointer-events:auto}
-#gift h2{margin:0;font-size:6cqw;line-height:1.1;font-weight:800;letter-spacing:-.02em}
-#gift h2 span{color:var(--gold)}
-#gift p{margin:1.2cqw 0 0;font-size:max(3.2cqw,12px);line-height:1.45;color:#3d5a66}
-.row{display:flex;align-items:center;justify-content:space-between;gap:3cqw;margin-top:2.4cqw;flex-wrap:nowrap}
-.sig b{display:block;font-size:max(4cqw,15px)}
-.sig small{display:block}
-.sig small{font-size:max(2.9cqw,11px);color:#5b7a87;font-weight:600}
-#launch{flex:none;background:var(--ink);color:#fff;border-radius:99px;padding:1.6cqw 3.6cqw;font-weight:700;font-size:max(3.4cqw,13px);min-height:44px}
-#mute{left:auto!important;right:14px}
-#mute[aria-pressed=true] .on,#mute[aria-pressed=false] .off{display:none}
-.ctl{position:fixed;top:14px;left:14px;z-index:6;width:48px;height:48px;padding:11px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(15,61,74,.2)}
-.ctl svg{display:block;width:26px;height:26px}
-[hidden]{display:none!important}
-</style>
-<div id="gift" role="group" aria-label="Greeting">
-  <h2 id="hi">Happy New Year <span>2027</span></h2>
-  <p id="fc"></p>
-  <div class="row">
-    <div class="sig"><small>With love, from</small><b>Nebras Jafail 🤍</b></div>
-    <button id="launch" type="button">Launch 2027 ✨</button>
-  </div>
-</div>
-</main>
+<section id="journey"><div class="w"><h2 data-ar="رحلتي">Journey</h2><ol class="tl" style="list-style:none">
+<li><time>May – Nov 2024</time><h3>Young Parliamentarians Program</h3><p data-ar="سبعة أشهر مع مجلس الشورى والسفارة البريطانية والاتحاد الأوروبي، وكنت مقرّرة وممثلة لعدة لجان.">Seven months with the Shura Council, the British Embassy and the EU. Rapporteur and representative for several committees.</p></li>
+<li><time>Aug – Oct 2024</time><h3>Mastercard Financial Inclusion Challenge</h3><p data-ar="وصلت فكرتي NeuroEgo إلى النهائيات ضمن أفضل 5 حلول، وقدمتها أمام لجنة تضم Jeffrey Sachs.">My idea NeuroEgo reached the final as one of the top 5 solutions, pitched to a panel including Prof. Jeffrey Sachs.</p></li>
+<li><time>Sep 2024 – Jun 2026</time><h3>Chair, Student Advisory Committee</h3><p data-ar="رئيسة اللجنة الاستشارية الطلابية في قسم الرياضيات وعضو مجلس الطلبة.">Mathematics department, plus member of the Student Council.</p></li>
+<li><time>Jun – Aug 2025</time><h3>CERN Summer Student, LHCb</h3><p data-ar="مشروع مساعد ذكي يجيب عن أسئلة تقنية حول تجربة LHCb، بالتعاون مع منصة الذكاء الاصطناعي التوليدي في قسم تقنية المعلومات بـ CERN. بحثت كيف نجمع التوثيق الحديث من الويب في قاعدة معرفة متجهية ونبقيها محدّثة، ونفذت أجزاء منه.">A chatbot that answers technical questions about the LHCb experiment, working alongside CERN IT's GenAI platform. I researched how to collect up-to-date documentation from the web into a vector knowledge database and keep it current, and implemented parts of it.</p></li>
+<li><time>Jul 2025</time><h3>CERN Quantum Computing Hackathon</h3><p data-ar="واحدة من 36 طالباً مختارين عالمياً.">One of 36 students selected worldwide.</p></li>
+<li><time>2026</time><h3>General Assembly Data Science Bootcamp</h3><p data-ar="تخرجت من جامعة البحرين في يونيو 2026، وأتعلم الآن تعلم الآلة والتعلم العميق بمشاريع تطبيقية.">Graduated from the University of Bahrain in June 2026, now learning machine learning and deep learning through applied projects.</p></li></ol></div></section>
 
-<style>
-#night{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s;background:linear-gradient(#06141c 0,#0b2a38 42%,#145063 60%,#e7b866 70%)}
-.night~#night{opacity:1;visibility:visible;transition:opacity 1.2s}
-#night i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff}
-#sky{position:absolute;left:50%;bottom:30%;width:min(120vw,980px,95vh);transform:translateX(-50%)}
-#sea{position:absolute;inset-inline:0;top:70%;bottom:0;background:linear-gradient(#0f3d4a,#05121a 80%)}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-#star{position:fixed;left:50%;bottom:5%;width:min(92vw,520px);transform:translate(-50%,20px);z-index:7;text-align:center;color:#f6fbff;opacity:0;visibility:hidden;transition:opacity .8s,transform .8s,visibility 0s .8s;padding:0 4vw}
-.starOn~#star{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .8s,transform .8s}
-#starTo{margin:0;font-weight:800;font-size:clamp(18px,4.6vw,26px);color:#ffe7a6}
-#starTxt{margin:8px 0 0;font-weight:600;font-size:clamp(16px,4.2vw,22px);line-height:1.4;text-wrap:balance}
-#star.pop #starTxt{animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
-@keyframes pop{from{transform:scale(.85);opacity:0}}
-.sb{display:flex;gap:10px;justify-content:center;margin-top:14px}
-.sb button{border-radius:99px;padding:10px 18px;font-weight:700;font-size:15px;min-height:44px;background:#e0a93b;color:#0f3d4a}
-.sb button+button{background:rgba(255,255,255,.14);color:#f6fbff}
-#star small{display:block;margin-top:10px;font-size:13px;opacity:.8}
-</style>
-<div id="night" aria-hidden="true">
-  <svg id="sky" viewBox="0 0 1080 360"><g fill="#071c26">
-    <path d="M0 360V300H90V360Z M100 360V250H150V360Z M160 360V280H230V360Z M250 360V210H290V360Z M300 360V260H350V360Z"/>
-    <path d="M400 360C404 240 428 140 486 56L494 360Z M640 360C636 240 612 140 554 56L546 360Z"/>
-    <path d="M490 150H550M490 230H550M490 300H550" stroke="#e0a93b" stroke-width="5"/>
-    <path d="M700 360V140L750 100V360Z M770 360V100L820 140V360Z M850 360V230H900V360Z M910 360V270H990V360Z M1000 360V250H1080V360Z"/>
-  </g><g fill="#f1d28a" opacity=".6"><rect x="110" y="270" width="6" height="8"/><rect x="130" y="300" width="6" height="8"/><rect x="262" y="240" width="6" height="8"/><rect x="262" y="290" width="6" height="8"/><rect x="720" y="170" width="6" height="8"/><rect x="790" y="200" width="6" height="8"/><rect x="720" y="250" width="6" height="8"/><rect x="866" y="260" width="6" height="8"/><rect x="930" y="300" width="6" height="8"/></g></svg>
-  <div id="sea"></div>
-</div>
-<canvas id="fx" aria-hidden="true"></canvas>
-<div id="star" role="status" aria-live="polite">
-  <p id="starTo"></p>
-  <p id="starTxt"></p>
-  <div class="sb"><button id="another" type="button">Another star ✨</button><button id="closeNight" type="button">Back</button></div>
-  <small>With love, Nebras 🤍</small>
-</div>
-<button id="mute" class="ctl" type="button" aria-label="Mute sound" aria-pressed="false" hidden><svg viewBox="0 0 26 26" fill="none" stroke="#0f3d4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v6h4l6 5V5L7 10z" fill="#0f3d4a"/><path class="on" d="M17 9.5q3 3.5 0 7M20 6q6 7 0 14"/><path class="off" d="M17.5 10l6 6M23.5 10l-6 6"/></svg></button>
-<button id="again" class="ctl" type="button" aria-label="Start again" hidden><svg viewBox="0 0 26 26" fill="none" stroke="#0f3d4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a8 8 0 1 0 2.6-5.9M7 2.5v5h5"/></svg></button>
+<section id="vision"><div class="w"><h2 data-ar="الفصل القادم">The next chapter</h2>
+<ul class="roles"><li data-ar="سفيرة">Ambassador</li><li data-ar="دبلوماسية">Diplomat</li><li data-ar="مبتكرة">Innovator</li><li data-ar="عالمة">Scientist</li><li data-ar="رائدة أعمال">Entrepreneur</li></ul>
+<p data-ar="أريد أن أكون سفيرة للعلوم والتكنولوجيا، وأن يكون لعملي أثر في المستقبل.">I want to be an ambassador for science and technology, and to leave a lasting impact on the future.</p>
+<p style="margin-top:1.6rem"><button type="button" id="deepBtn" class="spotbtn" aria-haspopup="dialog"><i></i><span data-ar="من يريد أن يعرف شخصيتي أعمق، فليدخل هنا">Want to know me beyond the CV? Step inside.</span></button></p></div></section>
+
+<section id="about"><div class="w"><h2 data-ar="عني">About</h2>
+<p data-ar="عمري تسع سنوات حين قررت أن أكرّس مستقبلي للرياضيات. كثيرون قالوا إنني أصغر من أن أصنع فرقاً، فاخترت أن أكتب قصتي بنفسي، بالأرقام والأحلام.">I was nine when I decided to give my future to mathematics. Many people told me I was too young to make a difference, so I chose to write my own story, with numbers and dreams.</p>
+<p data-ar="اكتشفت علم البيانات فوجدته امتداداً طبيعياً لشغفي: الدقة الرياضية مع حل مشكلات حقيقية. هدفي الأكبر أن أكون سفيرة للعلوم والتكنولوجيا، وأبدأ بعلم البيانات في البنوك.">Data science became the natural extension of that passion: mathematical rigor applied to real problems. My long-term goal is to be an ambassador for science and technology, starting as a data scientist in banking.</p></div></section>
+
+<section id="work"><div class="w"><h2 data-ar="أعمالي">Work</h2><div class="proj">
+<article><h3><a class="pt" href="https://github.com/NebrasJafail/Hand-Gesture-Control" target="_blank" rel="noopener">Wavely: Hand Gesture Control</a> <small class="tag" data-ar="(مشروع التخرج)">(Capstone)</small></h3><p data-ar="تحكّم بالكمبيوتر بيدك عن طريق الكاميرا فقط: تحريك الماوس والنقر والتمرير والصوت والتكبير، و9 إشارات للأوامر (7 يتعرف عليها النموذج و2 باليدين) تنفّذ أوامر مثل إنشاء مجلد ونطق نعم أو لا وإرسال إيميل وفتح لوحة المفاتيح على الشاشة وتسجيل ملاحظة صوتية. يعني 14 إشارة يد بالمجموع، وكل أمر يقدر المستخدم يغيّره لأي إجراء أو برنامج أو موقع. دربت غابة عشوائية على 2,800 عينة سجلتها بنفسي، ووصلت دقتها إلى 97% على جلسة جديدة لم يرها النموذج. ولا يُنفَّذ أي أمر إلا إذا كان النموذج متأكداً بنسبة 80% وثُبّتت الإشارة 8 إطارات.">Control your computer with your hand and a normal webcam: move the mouse, click, scroll, change the volume and zoom, plus 9 command gestures (7 recognised by the model and 2 made with both hands) to run commands such as creating a folder, saying Yes or No out loud, sending a "please call me" email, opening the on-screen keyboard or recording a voice note. That is 14 hand gestures in total, and every command can be changed to any action, app or website. I trained a Random Forest on 2,800 samples I recorded myself; it reaches 97% accuracy on a session it never saw. A command runs only when the model is at least 80% sure and the gesture is held for 8 frames.</p><span class="tag">Python · MediaPipe · scikit-learn · Streamlit</span><p class="links"><a href="https://github.com/NebrasJafail/Hand-Gesture-Control" target="_blank" rel="noopener" data-ar="الكود">Code</a><a href="https://wavely.streamlit.app/" target="_blank" rel="noopener" data-ar="تجربة مباشرة">Live demo</a></p></article>
+<article><h3><a class="pt" href="https://github.com/NebrasJafail/NeuroEgo_Capstone_Project" target="_blank" rel="noopener">NeuroEgo</a></h3><p data-ar="فكرتي لمساعدة ذوي الإعاقة الحركية الشديدة على التواصل بالموجات الدماغية، ووصلت إلى نهائيات ماستركارد ضمن أفضل 5 حلول. بنيت نموذجاً أولياً يقرأ عينة EEG مسجلة من بيانات Kaggle عامة، ويتوقع الشعور (إيجابي أو محايد أو سلبي) بغابة عشوائية بدقة 98.8% على بيانات الاختبار، ثم ينطق جملة مناسبة. هو عرض محاكى بدون جهاز حقيقي.">My idea to help people with severe physical disabilities communicate through brain signals; it reached the Mastercard final as one of the top 5 solutions. I built a first prototype that reads a recorded EEG sample from a public Kaggle dataset, predicts the emotion (positive, neutral or negative) with a Random Forest at 98.8% test accuracy, and reads a matching sentence aloud. It is a simulated demo, with no real headset yet.</p><span class="tag">Python · scikit-learn · Streamlit · EEG</span><p class="links"><a href="https://github.com/NebrasJafail/NeuroEgo_Capstone_Project" target="_blank" rel="noopener" data-ar="الكود">Code</a><a href="https://neuroegocapstoneproject-mbkfi4posx75bcz526ezzc.streamlit.app/" target="_blank" rel="noopener" data-ar="تجربة مباشرة">Live demo</a><a href="https://www.linkedin.com/posts/ministry-of-sustainable-development-kingdom-of-bahrain_interview-with-one-of-the-finalists-that-ugcPost-7250220633739923456-p-mk" target="_blank" rel="noopener" data-ar="مقابلتي (لينكدإن)">My interview (LinkedIn)</a><a href="https://www.instagram.com/reel/DA88vYAMs4X/" target="_blank" rel="noopener" data-ar="مقابلتي (إنستغرام)">My interview (Instagram)</a></p></article>
+<article><h3><a class="pt" href="https://github.com/NebrasJafail/Bahrain-Currency-Detection_1" target="_blank" rel="noopener">Bahraini Currency Detection</a></h3><p data-ar="نموذج YOLO يحدد أوراق وعملات الدينار البحريني في الصور ويتعرف على قيمتها، مُدرَّب على 1,075 صورة بعدة إضاءات وخلفيات وزوايا. الدقة 0.79 والاستدعاء 0.76 على بيانات الاختبار، مع تحليل للأخطاء: أكثر ما يخلط بينه 25 و50 فلساً. جرّبته على الكاميرا مباشرة وفي تطبيق Streamlit.">A YOLO model that finds Bahraini notes and coins in a photo and names their value, trained on 1,075 images taken in different light, backgrounds and angles. It reaches 0.79 precision and 0.76 recall on the test set, with error analysis: it most often mixes up 25 and 50 fils. Tested live on the webcam and in a Streamlit app.</p><span class="tag">YOLO · Ultralytics · Roboflow · Streamlit</span><p class="links"><a href="https://github.com/NebrasJafail/Bahrain-Currency-Detection_1" target="_blank" rel="noopener" data-ar="الكود">Code</a><a href="https://bahrain-currency-detection-cup3h65d3hnp2rpzbp4t53.streamlit.app/" target="_blank" rel="noopener" data-ar="تجربة مباشرة">Live demo</a></p></article>
+<article><h3><a class="pt" href="https://github.com/NebrasJafail/Emotion-Recognition" target="_blank" rel="noopener">Facial Emotion Recognition</a></h3><p data-ar="شبكة عصبية التفافية (CNN) تتعرف على 7 مشاعر من صورة الوجه باستخدام بيانات FER2013، مع تطبيق يعمل بالكاميرا. وصلت إلى 41% على بيانات الاختبار، واكتشفت بنفسي تسرّب بيانات الاختبار في نسختي الأولى وصححته حتى تكون النتيجة عادلة.">A convolutional neural network that recognises 7 emotions from a face image (FER2013), with a webcam app. It reaches 41% test accuracy. I found and fixed test-data leakage in my first version, so the score is honest.</p><span class="tag">Keras · CNN · OpenCV · Streamlit</span><p class="links"><a href="https://github.com/NebrasJafail/Emotion-Recognition" target="_blank" rel="noopener" data-ar="الكود">Code</a><a href="https://the-emotion-recognition.streamlit.app/" target="_blank" rel="noopener" data-ar="تجربة مباشرة">Live demo</a></p></article>
+<article><h3><a class="pt" href="https://github.com/NebrasJafail/Age_Predection" target="_blank" rel="noopener">Age Group Prediction</a></h3><p data-ar="يتوقع الفئة العمرية من صورة الوجه (طفل، مراهق، شاب، بالغ، كبير سن) بخوارزمية KNN على بيانات UTKFace، مع تطبيق بالكاميرا. حسّنت الدقة من 53% إلى 56% باستخدام GridSearchCV، وكتبت حدود النموذج بوضوح.">Predicts the age group of a face (child, teen, young adult, adult, senior) with KNN on the UTKFace dataset, with a webcam app. GridSearchCV improved test accuracy from 53% to 56%, and I documented the model's limits clearly.</p><span class="tag">scikit-learn · KNN · Streamlit</span><p class="links"><a href="https://github.com/NebrasJafail/Age_Predection" target="_blank" rel="noopener" data-ar="الكود">Code</a><a href="https://agepredection.streamlit.app/" target="_blank" rel="noopener" data-ar="تجربة مباشرة">Live demo</a></p></article>
+<article><h3><a class="pt" href="https://github.com/NebrasJafail/Glassdoor_Job_Reviews" target="_blank" rel="noopener">Glassdoor Job Reviews Analysis</a></h3><p data-ar="تحليل أكثر من 838 ألف تقييم موظفين لمقارنة مايكروسوفت وIBM وأوراكل في التقييم العام وعوامل بيئة العمل، وكيف تغيرت التقييمات من 2009 إلى 2020. نظفت البيانات وأزلت أكثر من 33 ألف تقييم مكرر.">Analysis of 838,566 employee reviews comparing Microsoft, IBM and Oracle on overall rating and workplace factors, and how ratings changed from 2009 to 2020. I cleaned the data and removed 33,515 duplicate reviews.</p><span class="tag">Pandas · Data analysis · Visualisation</span><p class="links"><a href="https://github.com/NebrasJafail/Glassdoor_Job_Reviews" target="_blank" rel="noopener" data-ar="الكود">Code</a></p></article>
+<article><h3><a class="pt" href="https://github.com/NebrasJafail/weather-tracker" target="_blank" rel="noopener">Weather Tracker</a></h3><p data-ar="تطبيق Streamlit لتسجيل وتحليل الطقس: إحصائيات واتجاهات وتوقع بسيط لطقس الغد، مع طقس مباشر وتوقعات 5 أيام من API خارجي، وملخص ذكي يكتبه نموذج لغوي.">A Streamlit app to record and analyse weather: statistics, trends and a simple forecast for tomorrow, with live weather and a 5-day forecast from an external API, and an AI-written summary from an LLM.</p><span class="tag">Python · Pandas · REST API · LLM</span><p class="links"><a href="https://github.com/NebrasJafail/weather-tracker" target="_blank" rel="noopener" data-ar="الكود">Code</a><a href="https://weather-app-1st-project.streamlit.app/" target="_blank" rel="noopener" data-ar="تجربة مباشرة">Live demo</a></p></article>
+<article><h3><a class="pt" href="https://github.com/NebrasJafail/SmartBank-Analytics" target="_blank" rel="noopener">Banking Systems</a></h3><p data-ar="SmartBank: نظام بنكي ببايثون والبرمجة الكائنية لإدارة العملاء والحسابات والإيداع والسحب والتحويل وتسجيل المعاملات. وأيضاً نظام معاملات بجافا وSQL وJDBC، وبحث في دمج طريقة نيوتن مع البحث الثنائي لدقة أعلى في نماذج التقييم المالي.">SmartBank: a Python banking system built with object-oriented programming for customers, accounts, deposits, withdrawals, transfers and transaction records. Also a Java, SQL and JDBC transaction system, and research on combining Newton's method with binary search for precise valuation models.</p><span class="tag">Python · OOP · Java · SQL</span><p class="links"><a href="https://github.com/NebrasJafail/SmartBank-Analytics" target="_blank" rel="noopener" data-ar="الكود">Code</a></p></article>
+<article><h3>Bahraini Food Detection</h3><p data-ar="نموذج YOLO مُدرَّب على صور جمعناها بأنفسنا لعشرة أطباق بحرينية، مع تحليل الأخطاء وجولة بيانات ثانية لتحسينه.">A YOLO model fine-tuned on our own photos of ten Bahraini dishes, with error analysis and a second data round to improve it.</p><span class="tag">YOLO · Roboflow · Streamlit</span></article>
+<article><h3>Doodle Search</h3><p data-ar="محرك بحث يجد رسومات مشابهة لرسمتك باستخدام تمثيلات Keras المدربة مسبقاً، مع قياس precision@k وتطبيق Streamlit.">A search engine that finds doodles similar to yours using pretrained Keras embeddings, measured with precision@k, with a Streamlit app.</p><span class="tag">Keras · Embeddings · Streamlit</span></article>
+<article><h3>CineMood</h3><p data-ar="تحليل مشاعر آراء الأفلام وتصنيفها بلا أمثلة سابقة باستخدام نماذج Hugging Face الجاهزة، مع تطبيق Streamlit.">Sentiment and zero-shot analysis of movie reviews with pretrained Hugging Face models, with a Streamlit app.</p><span class="tag">Hugging Face · NLP · Streamlit</span></article></div>
+<p style="margin-top:1rem"><a id="gh" href="#" data-ar="كل الأكواد على GitHub">All code on GitHub</a></p></div></section>
+
+<section id="news"><div class="w"><h2 data-ar="في الإعلام">In the News</h2><div class="proj">
+<article><h3>LHCb Experiment at CERN</h3><p data-ar="فيديو رسمي من حساب تجربة LHCb يعرّف بطلاب البرنامج الصيفي 2025، وأتحدث فيه عن مشروعي.">An official LHCb video introducing the 2025 summer students, where I talk about my project.</p><p class="links"><a href="https://www.instagram.com/reel/DO_kkr9CMkQ/" target="_blank" rel="noopener" data-ar="شاهد الفيديو">Watch the video</a></p></article>
+<article><h3>University of Bahrain</h3><p data-ar="خبر رسمي عن مشاركتي في برنامج CERN الصيفي 2025 ومشروعي مع قسم تقنية المعلومات وتجربة LHCb.">Official news about my selection for the CERN Summer Student Programme 2025 and my project with CERN IT and LHCb.</p><p class="links"><a href="https://www.linkedin.com/posts/university-of-bahrain_uob-students-participate-in-cern-summer-program-ugcPost-7378802749259341824-Tq15" target="_blank" rel="noopener" data-ar="لينكدإن">LinkedIn</a><a href="https://www.instagram.com/p/DPOnsQdDAt5/" target="_blank" rel="noopener" data-ar="إنستغرام">Instagram</a></p></article>
+<article><h3>Ministry of Sustainable Development</h3><p data-ar="مقابلة معي كواحدة من المتأهلين لنهائي تحدي ماستركارد للشمول المالي.">An interview with me as one of the finalists of the Mastercard Challenge on Financial Inclusion.</p><p class="links"><a href="https://www.linkedin.com/posts/ministry-of-sustainable-development-kingdom-of-bahrain_interview-with-one-of-the-finalists-that-ugcPost-7250220633739923456-p-mk" target="_blank" rel="noopener" data-ar="لينكدإن">LinkedIn</a><a href="https://www.instagram.com/reel/DA88vYAMs4X/" target="_blank" rel="noopener" data-ar="إنستغرام">Instagram</a></p></article>
+<article><h3>Bahrain News Agency</h3><p data-ar="إعلان الحلول الخمسة المتأهلة لنهائي تحدي ماستركارد، ومنها NeuroEgo.">The announcement of the five finalist solutions in the Mastercard Challenge, including NeuroEgo.</p><p class="links"><a href="https://www.instagram.com/p/C_6ImooIHsu/" target="_blank" rel="noopener" data-ar="اقرأ الخبر">Read the post</a><a href="https://www.instagram.com/p/C_7iNLVAkpW/" target="_blank" rel="noopener" data-ar="تغطية أخرى">Also covered here</a></p></article>
+</div></div></section>
+
+<section id="voices"><div class="w"><h2 data-ar="ماذا يقول عني أساتذتي">What my professors say</h2>
+<blockquote>“…an ambassador for science and woman leadership…”<cite>Dr. Babacar Seck, Assistant Professor of Mathematics, University of Bahrain</cite></blockquote>
+<blockquote>“…exceptional communication skills and leadership qualities.”<cite>Dr. Oliver Thomas, Department of Mathematics, University of Bahrain</cite></blockquote>
+<blockquote>“…exceptional problem-solving skills and creativity.”<cite>Dr. Mayada Shahada, Assistant Professor, University of Bahrain</cite></blockquote></div></section>
+
+<section id="ask"><div class="w"><h2 data-ar="اسأل نسختي الذكية">Ask my AI twin</h2>
+<div class="chat"><div id="log" aria-live="polite"></div>
+<div class="chips"><button type="button" data-ar="من هي نبراس؟">Who is Nebras?</button><button type="button" data-ar="ماذا فعلتِ في CERN؟">What did you do at CERN?</button><button type="button" data-ar="حدثيني عن NeuroEgo">Tell me about NeuroEgo</button><button type="button" data-ar="لماذا القطاع المصرفي؟">Why banking?</button></div>
+<form id="f"><input id="q" aria-label="Question" placeholder="Ask about my work, skills or goals" autocomplete="off"><button class="btn" style="margin:0" type="submit" data-ar="إرسال">Send</button></form>
+<p class="note" data-ar="نسخة ذكية تجيب من سيرتي ورسائلي فقط. إن لم تعرف الجواب ستقول ذلك.">An AI twin that answers only from my CV and letters. If it does not know, it says so.</p></div></div></section>
+
+<section id="teach"><div class="w"><h2 data-ar="أعلّم الرياضيات">Teaching mathematics</h2>
+<p data-ar="أؤمن أن الرياضيات مفتاح كل العلوم. في حسابي التعليمي Brain Trainer أشارك فيديوهات قصيرة تجعل الرياضيات أسهل وأمتع، مثل حساب النسب المئوية في رأسك خلال ثلاث ثوانٍ.">I believe mathematics is the key to every science. On my teaching account, Brain Trainer, I share short videos that make math easier and more fun, like working out percentages in your head in three seconds.</p>
+<p class="links"><a href="https://www.instagram.com/braintrainerbh/" target="_blank" rel="noopener" data-ar="@braintrainerbh على إنستغرام">@braintrainerbh on Instagram</a></p></div></section>
+
+<section><div class="w"><h2 data-ar="خارج الأكواد: Cheetah">Beyond code: Cheetah</h2>
+<p data-ar="Cheetah علامتي الخاصة للعبايات والبليزرات والبدلات الرسمية بتصميمي، مع تطريز ورسم يدوي. قريباً.">Cheetah is my own label of abayas, blazers and formal pieces I design, with hand embroidery and painting. Launching soon.</p><p><a id="ig" href="#">@cheetah.bhr</a></p></div></section>
+
+<dialog id="deep" aria-labelledby="dt"><div class="din"><h2 id="dt" data-ar="ما وراء السيرة الذاتية">Beyond the CV</h2>
+<blockquote><span class="aq" lang="ar">والحظ لو عاثر بصنع أنا حظي 🐆</span><cite data-ar="">And if luck stumbles, I make my own luck.</cite></blockquote>
+<blockquote><span class="aq" lang="ar">وكن لنفسك كل شيء</span><cite data-ar="">Be everything to yourself.</cite></blockquote>
+<blockquote><span class="aq" lang="ar">متى يبين اسمي أكون في واقعي بصمة وأثر</span><cite data-ar="">Wherever my name appears, I want to be a mark and an impact in reality.</cite></blockquote>
+<button class="sm" id="dx" type="button" data-ar="إغلاق">Close</button></div></dialog>
+<footer><div class="w">© 2026 Nebras Ali Jafail</div></footer>
 
 <script>
-{
-const $ = id => document.getElementById(id);
-const card = $('card'), cells = $('cells'), scr = $('screen'), fx = $('fx'), cx = fx.getContext('2d');
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const wait = ms => new Promise(r => setTimeout(r, calm.matches ? 0 : ms));
+(function(){
+var CFG={linkedin:"https://www.linkedin.com/in/nebras-jafail-452044341/",github:"https://github.com/NebrasJafail",instagram:"https://instagram.com/cheetah.bhr",email:"nebrasjafail@gmail.com",chat:""};
+var $=function(s){return document.querySelector(s)},root=document.documentElement,lang="en";
+$("#gh").href=CFG.github;$("#ig").href=CFG.instagram;
+var I={Email:'<path d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',GitHub:'<path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>',LinkedIn:'<path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/>',Instagram:'<g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>'};
+var cl=document.createDocumentFragment();[["Email","mailto:"+CFG.email],["LinkedIn",CFG.linkedin],["GitHub",CFG.github],["Instagram",CFG.instagram]].forEach(function(c){if(!c[1])return;var a=document.createElement("a");a.className="orb";a.href=c[1];a.setAttribute("aria-label",c[0]);if(c[0]!=="Email"){a.target="_blank";a.rel="noopener"}a.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">'+I[c[0]]+"</svg><span>"+c[0]+"</span>";cl.appendChild(a);var b=a.cloneNode(true);b.title=c[0];$("#hl").appendChild(b)});
+function setLang(l){lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-ar]").forEach(function(e){if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=l==="ar"?e.dataset.ar:e.dataset.en});$("#langBtn").textContent=l==="ar"?"English":"عربي";$("#q").placeholder=l==="ar"?"اسألي عن أعمالي ومهاراتي وأهدافي":"Ask about my work, skills or goals";try{localStorage.setItem("lang",l)}catch(x){}}
+$("#langBtn").onclick=function(){setLang(lang==="en"?"ar":"en")};var dd=$("#deep");$("#deepBtn").onclick=function(){dd.showModal()};$("#dx").onclick=function(){dd.close()};dd.addEventListener("click",function(e){if(e.target===dd)dd.close()});
+var tb=$("#themeBtn");function setTheme(t){root.dataset.theme=t;tb.textContent=t==="dark"?"Dark":"Light";tb.setAttribute("aria-pressed",t==="dark");try{localStorage.setItem("theme",t)}catch(x){}}
+tb.onclick=function(){setTheme(root.dataset.theme==="dark"?"light":"dark")};
+try{var t=localStorage.getItem("theme"),l=localStorage.getItem("lang");if(t)setTheme(t);if(l==="ar")setLang("ar")}catch(x){}
+var hero=$(".hero");hero.addEventListener("pointermove",function(e){var r=hero.getBoundingClientRect();hero.style.setProperty("--mx",e.clientX-r.left+"px");hero.style.setProperty("--my",e.clientY-r.top+"px")});
 
-/* sound */
-let ac = null;
-const unlock = new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');
-function wake() {
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
-  try { unlock.play().catch(() => {}); } catch (e) {}
-  try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume().catch(() => {}); } catch (e) { ac = null; }
-}
-function note(semi, at, len, g, type) { if (!ac || muted) return; const o = ac.createOscillator(), v = ac.createGain(); o.type = type || 'triangle'; o.frequency.value = 523.25 * 2 ** (semi / 12); v.gain.setValueAtTime(0, at); v.gain.linearRampToValueAtTime(g, at + .008); v.gain.exponentialRampToValueAtTime(.0005, at + len); o.connect(v).connect(ac.destination); o.start(at); o.stop(at + len + .05); }
-const tick = () => ac && note(24 + Math.random() * 4, ac.currentTime + .005, .04, .07, 'square');
-let muted = false, master = null;
-// Auld Lang Syne (traditional): [semitones from C5, beats]
-const tune = [[-5,1],[0,1.5],[0,.5],[0,1],[4,1],[2,1.5],[0,.5],[2,1],[4,1],[0,1.5],[0,.5],[4,1],[7,1],[9,3],[9,1],[7,1.5],[4,.5],[4,1],[0,1],[2,1.5],[0,.5],[2,1],[4,.5],[2,.5],[0,1.5],[-3,.5],[-3,1],[-5,1],[0,3]];
-function music() { if (!ac) return; const b = 60 / 120; let t = ac.currentTime + .2; for (const [n, l] of tune) { note(n, t, Math.max(.35, l * b * 1.4), .13); note(n - 12, t, Math.max(.35, l * b * 1.2), .05, 'sine'); t += l * b; } }
-for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) addEventListener(ev, () => wake(), true);
-function thump(g) { if (!ac || muted) return; const n = ac.sampleRate * .6 | 0, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3; const s = ac.createBufferSource(), f = ac.createBiquadFilter(), v = ac.createGain(); s.buffer = b; f.type = 'lowpass'; f.frequency.value = 450; v.gain.value = g; s.connect(f).connect(v).connect(ac.destination); s.start(); }
-
-/* form */
-const FOCUS = {
-  career: ['Career', 'Big moves, bold steps and well-earned wins.'],
-  learning: ['Learning', 'New skills that open new doors.'],
-  health: ['Health', 'Strength, energy and a calm mind.'],
-  travel: ['Travel', 'New places and fresh perspectives.'],
-  family: ['Family', 'Warm moments with the people who matter.'],
-};
-let busy = false, who = '', picks = [];
-const score = (a, b) => { let h = 7; for (const ch of a + b) h = (h * 31 + ch.charCodeAt(0)) % 997; return 90 + h % 10; };
-function check() {
-  const named = $('nm').value.trim().length > 0, n = document.querySelectorAll('input[name=f]:checked').length, go = $('go');
-  go.textContent = !named ? '3 · Type your name first' : !n ? '3 · Now pick at least one wish' : '3 · Get my 2027 file 📄';
-  go.classList.toggle('off', !(named && n));
-  if (n) { $('form').classList.remove('err'); $('form').querySelector('.pick').innerHTML = '2 · Pick your wishes, <b>more than one is OK!</b>'; }
-  if (named) $('nm').classList.remove('need');
-}
-$('form').addEventListener('input', check); $('form').addEventListener('change', check);
-$('form').addEventListener('submit', e => {
-  e.preventDefault(); if (busy) return;
-  const raw = $('nm').value.trim().replace(/\s+/g, ' ');
-  who = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : 'Friend';
-  picks = [...document.querySelectorAll('input[name=f]:checked')].map(i => i.value);
-  if (!raw) { $('nm').focus(); $('nm').classList.add('need'); return; }
-  if (!picks.length) { const f = $('form'); f.classList.remove('err'); void f.offsetWidth; f.classList.add('err'); f.querySelector('.pick').innerHTML = '👇 Pick at least one wish first'; return; }
-  const tag = who.replace(/[^\p{L}\p{N}]+/gu, '_').toLowerCase() || 'friend', fn = tag + '_2026.csv', ft = $('fname');
-  ft.textContent = fn; ft.setAttribute('font-size', Math.min(26, Math.floor(300 / fn.length)));
-  const gt = document.querySelector('#ghost text'); gt.textContent = fn; gt.setAttribute('font-size', ft.getAttribute('font-size'));
-  $('file').setAttribute('aria-label', 'Load ' + fn + ' into the laptop');
-  cells.innerHTML = '<div class="wait"><b>Your file is ready, ' + esc(who) + '! 📄</b><br>It’s below 👇 drag it up into this screen</div>';
-  wake(); card.classList.replace('idle', 'ready'); place(...home);
-  if (ac) note(7, ac.currentTime + .01, .25, .12);
-});
-
-/* drag the file */
-const file = $('file'), home = [540, 1020], goal = [540, 470];
-let pos = [...home], drag = null, moved = false;
-function place(x, y) { pos = [x, y]; file.style.left = x / 10.8 + '%'; file.style.top = y / 13.5 + '%'; }
-const glide = (to, ms) => new Promise(done => { const a = pos, t0 = performance.now(); if (calm.matches) { place(...to); return done(); } requestAnimationFrame(function f() { const k = Math.min(1, (performance.now() - t0) / ms), e = 1 - (1 - k) ** 3; place(a[0] + (to[0] - a[0]) * e, a[1] + (to[1] - a[1]) * e); k < 1 ? requestAnimationFrame(f) : done(); }); });
-const inScreen = (x, y) => x > 170 && x < 910 && y > 220 && y < 730;
-file.onpointerdown = e => { if (busy) return; file.setPointerCapture(e.pointerId); drag = [e.clientX, e.clientY, ...pos]; moved = false; };
-file.onpointermove = e => {
-  if (!drag || busy) return; const k = 1080 / card.clientWidth, dx = (e.clientX - drag[0]) * k, dy = (e.clientY - drag[1]) * k;
-  if (Math.hypot(dx, dy) > 12) moved = true;
-  if (!moved) return;
-  const x = Math.max(90, Math.min(990, drag[2] + dx)), y = Math.max(200, Math.min(1260, drag[3] + dy));
-  place(x, y); card.classList.toggle('near', inScreen(x, y));
-};
-const drop = async () => { if (!drag || busy) return; drag = null; if (!moved) return; if (inScreen(...pos)) return load(); card.classList.remove('near'); await glide(home, 300); };
-file.onpointerup = drop; file.onpointercancel = drop;
-file.onclick = async () => { if (moved) { moved = false; return; } if (busy) return; card.classList.add('near'); await glide(goal, 500); load(); };
-
-/* notebook */
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-async function type(el, html) {
-  const tmp = document.createElement('div'); tmp.innerHTML = html; const text = tmp.textContent;
-  if (calm.matches) { el.innerHTML = html; return; }
-  for (let i = 1; i <= text.length; i++) { el.textContent = text.slice(0, i); if (i % 2) tick(); await wait(22); }
-  el.innerHTML = html;
-}
-function cell(n, note) { const c = document.createElement('div'); c.className = 'cell'; c.innerHTML = `<span class="cm"># ${note}</span><span class="p">[${n}]</span><span class="src"></span>`; cells.appendChild(c); cells.scrollTop = cells.scrollHeight; return c; }
-function out(c, html) { const o = document.createElement('div'); o.className = 'outp'; o.innerHTML = html; c.appendChild(o); cells.scrollTop = cells.scrollHeight; return o; }
-
-async function load() {
-  if (busy) return; busy = true; wake(); card.classList.remove('near');
-  const tag = who.replace(/[^\p{L}\p{N}]+/gu, '_').toLowerCase() || 'friend', all = picks.length === 5, pcts = picks.map(f => [f, all ? 100 : score(who.toLowerCase(), f)]);
-  if (ac) { note(0, ac.currentTime + .01, .2, .15); note(7, ac.currentTime + .08, .3, .12); }
-  card.classList.replace('ready', 'run'); $('mute').hidden = false; $('kern').textContent = '● busy';
-  cells.innerHTML = '';
-  let c = cell(1, 'Getting ready'); await type(c.querySelector('.src'), '<span class="kw">import</span> pandas <span class="kw">as</span> pd');
-  out(c, '<span class="ok">✓</span>'); await wait(250);
-  c = cell(2, 'Reading ' + esc(who) + "'s 2026"); await type(c.querySelector('.src'), 'df = pd.read_csv(<span class="str">"' + esc(tag) + '_2026.csv"</span>)');
-  out(c, '<span class="num">365</span> days · ∞ lessons learned'); await wait(300);
-  c = cell(3, 'Learning from 2026'); await type(c.querySelector('.src'), 'model.fit(lessons_2026, epochs=<span class="num">365</span>)');
-  const o = out(c, '<div class="pbar"><div></div></div><span class="msg">training…</span>'), pb = o.querySelector('.pbar div');
-  for (let p = 0; p <= 100; p += 5) { pb.style.width = p + '%'; o.querySelector('.msg').textContent = p < 100 ? `day ${Math.round(p * 3.65)}/365 · learning…` : '365 days learned · ready ✓'; await wait(55); }
-  await wait(300);
-  c = cell(4, 'Forecasting ' + esc(who) + "'s 2027"); await type(c.querySelector('.src'), 'model.predict(<span class="num">2027</span>, focus=' + (all ? '<span class="str">"EVERYTHING"</span>' : picks.length > 1 ? '[' + picks.map(f => '<span class="str">"' + f + '"</span>').join(', ') + ']' : '<span class="str">"' + picks[0] + '"</span>') + ')');
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'chart'); svg.setAttribute('viewBox', '0 0 400 120'); c.appendChild(svg);
-  drawChart(svg, all ? 'Everything ↑ 100%' : picks.length > 1 ? 'All picks ↑' : FOCUS[picks[0]][0] + ' ↑ ' + pcts[0][1] + '%'); cells.scrollTop = cells.scrollHeight;
-  await wait(1700);
-  $('kern').textContent = '✓ done'; $('top').innerHTML = '2026 <span>→</span> 2027 ✓';
-  $('hi').innerHTML = 'Happy New Year, ' + esc(who) + '!'; $('fc').innerHTML = all
-    ? '😄 <b>You picked everything!</b> That\'s a big wish list… No model can guarantee all of that, <b>but Allah can.</b> Nothing is impossible for Him. May every single wish come true 🤲'
-    : picks.length === 1
-      ? 'Your 2027 forecast: <b>' + FOCUS[picks[0]][0] + ' ↑ ' + pcts[0][1] + '%</b><br>' + FOCUS[picks[0]][1]
-      : 'Your 2027 forecast: <b>' + pcts.map(([f, v]) => FOCUS[f][0] + ' ' + v + '%').join(' · ') + '</b><br>May each one come true, and more 🤍';
-  music();
-  card.classList.replace('run', 'done'); $('again').hidden = false;
-  if (ac) { const t = ac.currentTime + .05; [0, 4, 7, 12, 16].forEach((s, k) => note(s, t + k * .11, 1, .15)); }
-  burst(120, ...at(.5, .45));
-  await wait(250); burst(50, ...at(.12, .6)); burst(50, ...at(.88, .6));
-}
-function drawChart(svg, label) {
-  const hist = [70, 66, 72, 61, 64, 55, 58, 49, 46, 40], fut = [34, 26, 18, 10];
-  const X = i => 20 + i * 26, ptsH = hist.map((v, i) => [X(i), v]), ptsF = fut.map((v, i) => [X(hist.length - 1 + i + 1), v]);
-  const line = p => p.map((q, i) => (i ? 'L' : 'M') + q[0] + ' ' + q[1]).join(' ');
-  const last = ptsH.at(-1), band = `M${last[0]} ${last[1]} ` + ptsF.map(q => `L${q[0]} ${q[1] - 10}`).join(' ') + ' ' + ptsF.slice().reverse().map(q => `L${q[0]} ${q[1] + 12}`).join(' ') + ' Z';
-  svg.innerHTML = `<path d="M10 110H390" stroke="#e2e8f0" stroke-width="2"/>
-    <path d="${band}" fill="rgba(224,169,59,.22)"/>
-    <path d="${line(ptsH)}" fill="none" stroke="#1f8a8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="ln"/>
-    <path d="${line([last, ...ptsF])}" fill="none" stroke="#e0a93b" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round" class="ln"/>
-    <circle cx="${ptsF.at(-1)[0]}" cy="${ptsF.at(-1)[1]}" r="6" fill="#e0a93b"/>
-    <text x="${ptsF.at(-1)[0] - 8}" y="${ptsF.at(-1)[1] + 4}" text-anchor="end" font-size="13" font-weight="700" fill="#0f3d4a" font-family="Plus Jakarta Sans">${esc(label)}</text>
-    <text x="20" y="104" font-size="11" fill="#94a3b8" font-family="JetBrains Mono">2026</text>`;
-  if (!calm.matches) svg.querySelectorAll('.ln').forEach((p, i) => { const L = p.getTotalLength(); p.style.strokeDasharray = i ? '7 6' : L; if (!i) { p.style.strokeDashoffset = L; p.getBoundingClientRect(); p.style.transition = 'stroke-dashoffset 1.1s ease'; p.style.strokeDashoffset = 0; } else { p.style.opacity = 0; setTimeout(() => { p.style.transition = 'opacity .6s'; p.style.opacity = 1; }, 1000); } });
-}
-
-/* confetti + fireworks */
-function size() { const d = Math.min(devicePixelRatio || 1, 2); fx.width = innerWidth * d; fx.height = innerHeight * d; cx.setTransform(d, 0, 0, d, 0, 0); }
-addEventListener('resize', size); size();
-const at = (px, py) => { const r = card.getBoundingClientRect(); return [r.left + r.width * px, r.top + r.height * py]; };
-let bits = [], fw = [], raf = 0, lastT = 0, run = 0;
-function burst(n, x, y) {
-  if (calm.matches) return; const u = card.clientWidth / 430, cols = ['#1f8a8a', '#e0a93b', '#0f3d4a', '#7dd3c0', '#f6c76b'];
-  for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 2.6, v = (6 + Math.random() * 9) * u; bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6, w: (Math.random() - .5) * .3, s: (3 + Math.random() * 4) * u, c: cols[i % 5], sq: i % 2 }); }
-  if (!raf) raf = requestAnimationFrame(draw);
-}
-const hues = ['#e0a93b', '#ffe7a6', '#7dd3c0', '#f6fbff'];
-const shore = () => innerHeight * .7;
-function rocket(x, y, num) { const y0 = shore(); fw.push({ t: 'r', x, y: y0, y0, ty: y, a: 0, num, c: hues[Math.random() * 4 | 0] }); if (!raf) raf = requestAnimationFrame(draw); }
-function pop(x, y, c) { const u = card.clientWidth / 430; thump(.35); for (let i = 0; i < 70; i++) { const a = Math.random() * 6.283, v = (i % 3 ? 5.2 : 3) * u * (.75 + Math.random() * .35); fw.push({ t: 's', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, d: .011 + Math.random() * .008, c }); } }
-function spell(x, y) {
-  const w = Math.min(card.clientWidth * .85, innerWidth * .88) | 0, h = w * .4 | 0, o = document.createElement('canvas'); o.width = w; o.height = h;
-  const g = o.getContext('2d', { willReadFrequently: true }); g.font = "800 " + w * .4 + "px 'Plus Jakarta Sans',sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('2027', w / 2, h / 2, w);
-  const d = g.getImageData(0, 0, w, h).data, q = Math.max(4, w / 60); thump(.55);
-  for (let j = 0; j < h; j += q) for (let i = 0; i < w; i += q) if (d[((j | 0) * w + (i | 0)) * 4 + 3] > 120) fw.push({ t: 'n', ox: x, oy: y, x, y, tx: x - w / 2 + i, ty: y - h / 2 + j, a: 0, vy: 0, p: Math.random() * 6, s: q * .36, c: hues[i / w * 4 | 0] });
-}
-function sparks(k) {
-  cx.save(); cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round'; const u = card.clientWidth / 430, born = fw; fw = [];
-  for (const f of born) {
-    if (f.t === 'r') { f.a += k / 38; const e = 1 - (1 - Math.min(1, f.a)) ** 2; f.y = f.y0 + (f.ty - f.y0) * e; cx.globalAlpha = 1; cx.strokeStyle = f.c; cx.lineWidth = 3 * u; cx.beginPath(); cx.moveTo(f.x, f.y); cx.lineTo(f.x, f.y + (1 - e) * 70 * u + 4); cx.stroke(); if (f.a < 1) fw.push(f); else f.num ? spell(f.x, f.y) : pop(f.x, f.y, f.c); }
-    else if (f.t === 's') { const z = .968 ** k; f.vx *= z; f.vy = f.vy * z + .045 * k * u; f.x += f.vx * k; f.y += f.vy * k; f.l -= f.d * k; if (f.l > 0 && f.y < shore()) { cx.globalAlpha = f.l; cx.strokeStyle = f.c; cx.lineWidth = 2.6 * u * (.4 + f.l * .6); cx.beginPath(); cx.moveTo(f.x, f.y); cx.lineTo(f.x - f.vx * 3.2, f.y - f.vy * 3.2); cx.stroke(); fw.push(f); } }
-    else { f.a += k / 60; const e = 1 - (1 - Math.min(1, f.a / .6)) ** 3, fall = Math.max(0, f.a - 2.8); if (fall) { f.vy += .05 * k * u; f.ty += f.vy * k; } f.x = f.ox + (f.tx - f.ox) * e; f.y = f.oy + (f.ty - f.oy) * e; if (fall < 1 && f.y < shore()) { cx.globalAlpha = (1 - fall) * (.8 + .2 * Math.sin(f.a * 9 + f.p)); cx.fillStyle = f.c; cx.beginPath(); cx.arc(f.x, f.y, f.s, 0, 7); cx.fill(); cx.globalAlpha *= .22; cx.beginPath(); cx.arc(f.x, f.y, f.s * 2.3, 0, 7); cx.fill(); fw.push(f); } }
-  }
-  cx.restore();
-}
-function draw(t) {
-  const k = Math.min(2.5, lastT ? (t - lastT) / 16.7 : 1); lastT = t;
-  cx.clearRect(0, 0, innerWidth, innerHeight);
-  bits = bits.filter(b => b.y < innerHeight + 30);
-  for (const b of bits) { b.vy = Math.min(b.vy + .22 * k, 5); b.vx *= .99; b.x += b.vx * k; b.y += b.vy * k; b.r += b.w * k; cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillStyle = b.c; if (b.sq) cx.fillRect(-b.s, -b.s / 3, b.s * 2, b.s * .66); else { cx.beginPath(); cx.arc(0, 0, b.s / 1.6, 0, 7); cx.fill(); } cx.restore(); }
-  if (fw.length) sparks(k);
-  if (bits.length || fw.length) raf = requestAnimationFrame(draw); else { raf = 0; lastT = 0; }
-}
-
-const night = $('night');
-for (let i = 0; i < 45; i++) { const s = document.createElement('i'); s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 45 + '%'; s.style.opacity = .3 + Math.random() * .7; night.prepend(s); }
-
-const STARS = {
-  career: ['because you kept showing up, even on the days nobody was watching.', 'because every small step this year was quietly building something big.', 'because you never let a “no” be the final answer.'],
-  learning: ['because you stayed curious, even when things got hard.', 'because every mistake this year taught you something new.', 'because you never stopped trying to become a better version of yourself.'],
-  health: ['because you kept going, even on the days you were tired.', 'because you rested when you needed to, and rose again after.', 'because you smiled through days that weren’t easy.'],
-  travel: ['because you’re braver than you think, and new roads are waiting for you.', 'because you made it through days you thought would never end.', 'because the world is big, and you’re ready for it.'],
-  family: ['because you were someone others could truly count on.', 'because you celebrated other people’s wins, even on your hardest days.', 'because your heart still chooses kindness, no matter what.'],
-  any: ['because you made it through a whole year, and you’re still standing, still trying.', 'because you put your priorities in order and left the rest to Allah.', 'because you didn’t give up, even when the results took their time.'],
-};
-let lastStar = '';
-function starMsg() {
-  const pool = [...STARS.any, ...picks.flatMap(f => STARS[f] || [])].filter(m => m !== lastStar);
-  lastStar = pool[Math.random() * pool.length | 0];
-  $('starTo').textContent = '⭐ A star for you, ' + who;
-  $('starTxt').textContent = lastStar;
-}
-$('another').onclick = () => { starMsg(); const b = $('star'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if (ac) note(12, ac.currentTime + .01, .4, .12); };
-$('closeNight').onclick = () => { run++; fw = []; card.classList.remove('night', 'starOn'); };
-$('launch').onclick = async () => {
-  const me = ++run; wake(); card.classList.add('night'); starMsg();
-  if (calm.matches) { card.classList.add('starOn'); return; }
-  await wait(750);
-  const W = Math.min(innerWidth * .94, card.clientWidth * 1.6), X = innerWidth / 2, top = innerHeight * .16, low = innerHeight * .42;
-  for (const [a, b] of [[-.3, .5], [.28, .2], [-.08, .9], [.36, 1], [-.38, .1], [.12, .4]]) { if (me !== run) return; rocket(X + a * W, top + b * (low - top)); await wait(330); }
-  await wait(420); if (me !== run) return; rocket(X, innerHeight * .22, true);
-  await wait(1600); if (me !== run) return; card.classList.add('starOn'); if (ac) { const t = ac.currentTime + .05; [7, 12, 16].forEach((n, k) => note(n, t + k * .14, .9, .12)); }
-  for (let i = 0; i < 4; i++) { await wait(2200); if (me !== run || !card.classList.contains('night')) return; const sx = X + (Math.random() - .5) * W * .8; rocket(sx, top + Math.random() * (low - top) * .6); }
-};
-$('again').onclick = () => location.reload();
-check();
-$('mute').onclick = () => { muted = !muted; $('mute').setAttribute('aria-pressed', muted); $('mute').setAttribute('aria-label', muted ? 'Turn sound on' : 'Mute sound'); };
-document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
-}
+var KB=[
+[/cern|lhcb|geneva|سيرن/,"At CERN I was a Summer Student in the LHCb team (Jun to Aug 2025). The project was a chatbot that answers technical questions about the LHCb experiment, working alongside CERN IT's GenAI platform. I researched how to collect up-to-date documentation from the web into a vector knowledge database and keep it current, and implemented parts of it. I was also 1 of 36 selected worldwide for the CERN Quantum Computing Hackathon.","في CERN كنت طالبة صيفية ضمن فريق LHCb (يونيو إلى أغسطس 2025). كان المشروع مساعداً ذكياً يجيب عن أسئلة تقنية حول تجربة LHCb بالتعاون مع منصة الذكاء الاصطناعي التوليدي في قسم تقنية المعلومات بـ CERN. بحثت كيف نجمع التوثيق الحديث من الويب في قاعدة معرفة متجهية ونبقيها محدّثة، ونفذت أجزاء منه. وكنت واحدة من 36 طالباً مختارين عالمياً لهاكاثون الحوسبة الكمية."],
+[/capstone|gesture|wavely|hand sign|mediapipe|تخرج|إشار|اشار/,"My bootcamp capstone is Wavely, Hand Gesture Control. With only a normal webcam you can move the mouse, click, scroll, change the volume and zoom, and 9 command gestures (7 recognised by the model and 2 made with both hands, 14 hand gestures in total, all customizable) run commands such as creating a folder, saying Yes or No out loud, or sending a \"please call me\" email. MediaPipe finds 21 points on the hand, and a Random Forest I trained on 2,800 samples I recorded myself reaches 97% accuracy on a session it never saw. Try it: https://wavely.streamlit.app/","مشروع تخرجي في البوتكامب هو Wavely للتحكم بالكمبيوتر بإشارات اليد. بكاميرا عادية فقط تقدر تحرك الماوس وتنقر وتمرر وتغير الصوت وتكبر، و9 إشارات للأوامر (7 يتعرف عليها النموذج و2 باليدين، يعني 14 إشارة يد بالمجموع وكلها قابلة للتخصيص) تنفذ أوامر مثل إنشاء مجلد ونطق نعم أو لا وإرسال إيميل. يحدد MediaPipe واحداً وعشرين نقطة على اليد، ثم تتعرف على الإشارة غابة عشوائية دربتها على 2,800 عينة سجلتها بنفسي، بدقة 97% على جلسة جديدة. جرّبه: https://wavely.streamlit.app/"],
+[/neuro|brain|eeg|دماغ|نيورو/,"NeuroEgo is my idea to help people with severe physical disabilities communicate through brain signals. It reached the Mastercard Financial Inclusion final as one of the top 5 solutions. I built a first prototype that predicts emotion from recorded EEG samples (public Kaggle data) with a Random Forest at 98.8% test accuracy and reads a matching sentence aloud. It is a simulated demo; there is no real headset yet.","NeuroEgo فكرتي لمساعدة ذوي الإعاقة الحركية الشديدة على التواصل بالموجات الدماغية، ووصلت إلى نهائيات ماستركارد ضمن أفضل 5 حلول. بنيت نموذجاً أولياً يتوقع الشعور من عينات EEG مسجلة (بيانات Kaggle عامة) بغابة عشوائية بدقة 98.8% وينطق جملة مناسبة. هو عرض محاكى بدون جهاز حقيقي بعد."],
+[/currency|dinar|fils|عملة|عملات|دينار|فلس/,"My Bahraini Currency Detection project uses YOLO to find Bahraini notes and coins in a photo and name their value. It was trained on 1,075 images and reaches 0.79 precision and 0.76 recall on the test set; it most often mixes up 25 and 50 fils. There is a Streamlit app to try it.","مشروع كشف العملة البحرينية يستخدم YOLO لتحديد الأوراق والعملات في الصورة ومعرفة قيمتها. تدرب على 1,075 صورة، ودقته 0.79 واستدعاؤه 0.76 على بيانات الاختبار، وأكثر ما يخلط بينه 25 و50 فلساً. وله تطبيق Streamlit للتجربة."],
+[/emotion|fer2013|face|\bage\b|utk|مشاعر|وجه|العمر/,"I built two face projects with webcam apps: Facial Emotion Recognition, a CNN on FER2013 that recognises 7 emotions (41% test accuracy, after I fixed test-data leakage in my first version), and Age Group Prediction with KNN on UTKFace (56% after GridSearchCV).","بنيت مشروعين للوجه مع تطبيقات بالكاميرا: التعرف على المشاعر بشبكة CNN على بيانات FER2013 لسبعة مشاعر (41% بعد ما صححت تسرّب بيانات الاختبار في نسختي الأولى)، وتوقع الفئة العمرية بخوارزمية KNN على UTKFace (56% بعد GridSearchCV)."],
+[/glassdoor|employee review|جلاسدور|تقييمات الموظفين/,"In my Glassdoor project I analysed 838,566 employee reviews to compare Microsoft, IBM and Oracle on overall rating and workplace factors from 2009 to 2020. Microsoft had the highest rating every year, and all three improved over time.","في مشروع Glassdoor حللت 838,566 تقييم موظفين لمقارنة مايكروسوفت وIBM وأوراكل في التقييم العام وعوامل بيئة العمل من 2009 إلى 2020. مايكروسوفت كانت الأعلى كل سنة، والثلاث تحسنت مع الوقت."],
+[/bank|fintech|finance|بنك|مصرف|مالي/,"Banking is where mathematics meets decisions that affect people's lives. I built a Java and SQL transaction system and SmartBank, a Python banking system, and my Mastercard challenge work was about financial inclusion. My next step is a data scientist role in banking.","القطاع المصرفي هو المكان الذي تلتقي فيه الرياضيات بقرارات تمس حياة الناس. بنيت نظام معاملات بجافا وSQL ونظام SmartBank ببايثون، وعملي في تحدي ماستركارد كان عن الشمول المالي. خطوتي القادمة وظيفة عالمة بيانات في البنوك."],
+[/project|work|yolo|food|doodle|github|مشاريع|اعمال|أعمال/,"My projects: Wavely, my hand-gesture capstone; a NeuroEgo EEG prototype; YOLO detection of Bahraini currency and of Bahraini dishes; facial emotion recognition and age prediction with webcam apps; a Glassdoor reviews analysis; a weather tracker with an API and an LLM summary; SmartBank in Python; a doodle search engine; and sentiment analysis with Hugging Face. The code is on GitHub: "+CFG.github,"مشاريعي: Wavely مشروع تخرجي بإشارات اليد، ونموذج أولي لـ NeuroEgo بالموجات الدماغية، وكشف العملة البحرينية والأطباق البحرينية بـ YOLO، والتعرف على المشاعر وتوقع العمر بتطبيقات الكاميرا، وتحليل تقييمات Glassdoor، وتطبيق للطقس مع API وملخص بالذكاء الاصطناعي، وSmartBank ببايثون، ومحرك بحث عن الرسومات، وتحليل مشاعر بـ Hugging Face. الأكواد على GitHub: "+CFG.github],
+[/skill|language|tool|tech|python|java|sql|stack|مهارات|لغات/,"Python, Java, SQL, JavaScript, PHP and MATLAB; MySQL and SQLite; Linux shell, Git and Agile. In data science: scikit-learn, deep learning with PyTorch and Keras, YOLO, Hugging Face and Streamlit.","بايثون وجافا وSQL وجافاسكربت وPHP وMATLAB؛ وقواعد MySQL وSQLite؛ ولينكس وGit وAgile. وفي علم البيانات: scikit-learn والتعلم العميق بPyTorch وKeras وYOLO وHugging Face وStreamlit."],
+[/lead|parliament|council|committee|قياد|برلمان|لجنة/,"I chair the Student Advisory Committee in the Mathematics department, sit on the Student Council, and completed the seven-month Young Parliamentarians Program, where I was rapporteur and representative for several committees.","أرأس اللجنة الاستشارية الطلابية في قسم الرياضيات، وأنا عضو في مجلس الطلبة، وأكملت برنامج الشاب البرلماني لسبعة أشهر وكنت فيه مقرّرة وممثلة لعدة لجان."],
+[/goal|future|ambassador|plan|next|هدف|مستقبل|سفير/,"My long-term goal is to be an ambassador for science and technology. The next step is a data scientist role in the banking industry, where I can apply mathematics and machine learning at scale.","هدفي الأكبر أن أكون سفيرة للعلوم والتكنولوجيا. وخطوتي القادمة وظيفة عالمة بيانات في القطاع المصرفي، لأطبق الرياضيات وتعلم الآلة على نطاق واسع."],
+[/gpa|grade|معدل|درجات/,"I graduated from the University of Bahrain in June 2026 with a B.Sc. in Mathematics (minor in Computer Science) and a GPA above 3.0 out of 4.0.","تخرجت من جامعة البحرين في يونيو 2026 ببكالوريوس رياضيات (تخصص فرعي علوم حاسوب) ومعدل أعلى من 3 من 4."],
+[/cheetah|brand|abaya|عباي|براند/,"Cheetah is my own label of abayas, blazers and formal pieces I design, with hand embroidery and painting. It is launching soon: @cheetah.bhr.","Cheetah علامتي الخاصة للعبايات والبليزرات والقطع الرسمية بتصميمي مع تطريز ورسم يدوي. ستنطلق قريباً: @cheetah.bhr."],
+[/contact|hire|email|reach|تواصل|توظيف|ايميل/,"The best way to reach me is email: "+CFG.email+".","أفضل طريقة للتواصل معي عبر البريد: "+CFG.email+"."],
+[/who|about|yourself|intro|مين|من هي|عن نفسك|نبراس/,"I am Nebras Jafail, a Mathematics graduate (minor in Computer Science) from the University of Bahrain, now in a data science bootcamp. I was a CERN Summer Student and a Mastercard challenge finalist, and I want to build AI that helps people, starting in banking.","أنا نبراس جعفيل، خريجة رياضيات (تخصص فرعي علوم حاسوب) من جامعة البحرين، وأدرس الآن علم البيانات في بوتكامب. كنت طالبة صيفية في CERN ونهائية في تحدي ماستركارد، وأريد بناء ذكاء اصطناعي يخدم الناس، وأبدأ بالبنوك."]];
+var log=$("#log");
+function add(t,c){var d=document.createElement("div");d.className="m "+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function local(q,L){var s=q.toLowerCase();for(var i=0;i<KB.length;i++)if(KB[i][0].test(s))return KB[i][L==="ar"?2:1];
+return L==="ar"?"لا أملك هذه المعلومة. جرّب السؤال عن CERN أو NeuroEgo أو أعمالي أو أهدافي، أو راسلني على "+CFG.email+".":"I do not have that information. Try asking about CERN, NeuroEgo, my projects or my goals, or email me at "+CFG.email+"."}
+function ask(q){q=q.trim();if(!q)return;var L=/[\u0600-\u06FF]/.test(q)?"ar":lang;add(q,"u");
+if(!CFG.chat){add(local(q,L),"b");return}
+fetch(CFG.chat,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,lang:L})}).then(function(r){return r.json()}).then(function(d){add(d.answer||local(q,L),"b")}).catch(function(){add(local(q,L),"b")})}
+$("#f").onsubmit=function(e){e.preventDefault();var i=$("#q");ask(i.value);i.value=""};
+document.querySelectorAll(".chips button").forEach(function(b){b.onclick=function(){ask(b.textContent)}});
+add("Hi, I am Nebras's AI twin. Ask me about her work, skills or goals.","b");
+})();
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
